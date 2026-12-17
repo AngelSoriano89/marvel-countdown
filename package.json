@@ -1,0 +1,38 @@
+{
+  "name": "marvel-countdown",
+  "version": "1.0.0",
+  "description": "Cuenta regresiva de proyectos de Marvel oficialmente confirmados",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "vitest run",
+    "qa": "node scripts/qa.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.17.0",
+  "dependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.2",
+    "ecc-universal": "^2.2.3",
+    "tailwindcss": "^4.3.5"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp"
+    ]
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "playwright-core": "^1.66.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

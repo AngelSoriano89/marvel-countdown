@@ -1,0 +1,90 @@
+[
+  {
+    "id": "avengers-doomsday",
+    "title": "Avengers: Doomsday",
+    "type": "movie",
+    "releaseDate": "2026-12-18",
+    "phase": "Fase 6 · Multiverse Saga",
+    "description": "Los héroes sobrevivientes del MCU se enfrentan a una fuerza capaz de reescribir todo el multiverso."
+  },
+  {
+    "id": "vision-quest",
+    "title": "Vision Quest",
+    "type": "series",
+    "releaseDate": "2027-01-22",
+    "phase": "Multiverse Saga",
+    "description": "Visión emprende la búsqueda de su identidad y su memoria después de los eventos de WandaVision."
+  },
+  {
+    "id": "x-men",
+    "title": "X-Men",
+    "type": "movie",
+    "releaseDate": "2027-05",
+    "phase": "Fase 6 · Multiverse Saga",
+    "description": "Los mutantes llegan al MCU. Ventana de estreno confirmada; día exacto por confirmar."
+  },
+  {
+    "id": "avengers-secret-wars",
+    "title": "Avengers: Secret Wars",
+    "type": "movie",
+    "releaseDate": "2027-12-17",
+    "phase": "Fase 6 · Multiverse Saga",
+    "description": "El cierre épico de la saga del multiverso: la batalla definitiva por el futuro de la realidad."
+  },
+  {
+    "id": "armor-wars",
+    "title": "Armor Wars",
+    "type": "movie",
+    "releaseDate": "2027",
+    "phase": "Multiverse Saga",
+    "description": "Rhodey y la tecnología de Stark en el centro de la trama. Año confirmado; fecha exacta pendiente."
+  },
+  {
+    "id": "blade",
+    "title": "Blade",
+    "type": "movie",
+    "datePrecision": "tba",
+    "phase": "Multiverse Saga",
+    "description": "El cazavampiros vuelve al MCU. Fecha por confirmar."
+  },
+  {
+    "id": "the-punisher-one-last-kill",
+    "title": "The Punisher: One Last Kill",
+    "type": "special",
+    "releaseDate": "2026-10-09",
+    "phase": "Multiverse Saga",
+    "description": "Special Presentation centrada en Frank Castle y su guerra personal contra el crimen."
+  },
+  {
+    "id": "spider-man-brand-new-day",
+    "title": "Spider-Man: Brand New Day",
+    "type": "movie",
+    "releaseDate": "2026-07-31",
+    "phase": "Multiverse Saga",
+    "description": "Peter Parker reconstruye su vida desde cero en una ciudad que ya no recuerda quién es."
+  },
+  {
+    "id": "daredevil-born-again-s2",
+    "title": "Daredevil: Born Again — Temporada 2",
+    "type": "series",
+    "releaseDate": "2026-03-24",
+    "phase": "Multiverse Saga",
+    "description": "Matt Murdock y Wilson Fisk llevan su guerra por el control de Nueva York a otro nivel."
+  },
+  {
+    "id": "wonder-man",
+    "title": "Wonder Man",
+    "type": "series",
+    "releaseDate": "2026-01-27",
+    "phase": "Multiverse Saga",
+    "description": "Simon Williams, el actor de Hollywood que se convierte en superhéroe, llega al MCU."
+  },
+  {
+    "id": "the-fantastic-four-first-steps",
+    "title": "The Fantastic Four: First Steps",
+    "type": "movie",
+    "releaseDate": "2025-07-25",
+    "phase": "Fase 6 · Multiverse Saga",
+    "description": "La primera familia del cómic debuta en el MCU en un mundo retrofuturista de los años 60."
+  }
+]

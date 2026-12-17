@@ -1,0 +1,26 @@
+---
+interface Props {
+  totalProjects: number;
+}
+
+const { totalProjects } = Astro.props;
+---
+
+<header class="sticky top-0 z-40 border-b border-line/70 bg-void/85 backdrop-blur-md">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+    <a href="/" class="flex items-center gap-3">
+      <span class="grid h-9 w-9 place-items-center bg-marvel-bg font-display text-lg leading-none text-white">
+        M
+      </span>
+      <span class="flex flex-col leading-none">
+        <span class="font-display text-sm uppercase tracking-[0.28em] text-ink">Marvel</span>
+        <span class="font-display text-sm uppercase tracking-[0.28em] text-marvel">Countdown</span>
+      </span>
+    </a>
+
+    <div class="flex items-center gap-3 text-[11px] uppercase tracking-[0.2em] text-ink-dim">
+      <span class="hidden sm:inline">{totalProjects} proyectos confirmados</span>
+      <span class="border border-line px-2.5 py-1">Fan project · No oficial</span>
+    </div>
+  </div>
+</header>

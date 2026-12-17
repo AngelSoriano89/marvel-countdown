@@ -1,0 +1,12 @@
+# Normalize line endings: store LF in the repo and check out LF everywhere.
+# Deterministic builds on Windows/macOS/Linux (Vercel) and no autocrlf warnings.
+* text=auto eol=lf
+
+# Binary assets — never normalize
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary

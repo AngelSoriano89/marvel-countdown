@@ -1,0 +1,32 @@
+---
+import type { ProjectType } from '../types/project';
+
+interface Props {
+  type: ProjectType;
+}
+
+const { type } = Astro.props;
+
+const config: Record<ProjectType, { label: string; classes: string }> = {
+  movie: {
+    label: 'Película',
+    classes: 'bg-marvel-bg text-white',
+  },
+  series: {
+    label: 'Serie',
+    classes: 'border border-marvel/60 bg-marvel/10 text-marvel',
+  },
+  special: {
+    label: 'Especial',
+    classes: 'border border-amber-400/60 bg-amber-400/10 text-amber-300',
+  },
+};
+
+const { label, classes } = config[type];
+---
+
+<span
+  class={`inline-flex items-center px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] ${classes}`}
+>
+  {label}
+</span>

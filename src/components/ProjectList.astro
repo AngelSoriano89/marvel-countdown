@@ -1,0 +1,54 @@
+---
+import type { ProjectView } from '../types/project';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+  kicker: string;
+  title: string;
+  projects: ProjectView[];
+  emptyText: string;
+}
+
+const { kicker, title, projects, emptyText } = Astro.props;
+---
+
+<section class="py-12 sm:py-16">
+  <div class="mb-8 flex items-end justify-between gap-4">
+    <div>
+      <p class="text-[10px] font-semibold uppercase tracking-[0.35em] text-marvel">
+        {kicker}
+      </p>
+      <h2 class="mt-2 font-display text-3xl uppercase leading-none sm:text-4xl">
+        {title}
+      </h2>
+    </div>
+    <span class="hidden h-px flex-1 bg-line/70 sm:block" aria-hidden="true"></span>
+    <span data-list-count class="text-[10px] uppercase tracking-[0.25em] text-ink-dim">
+      {projects.length} {projects.length === 1 ? 'título' : 'títulos'}
+    </span>
+  </div>
+
+  {
+    projects.length > 0 ? (
+      <div
+        data-project-list
+        class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+      >
+        {projects.map((project, index) => (
+          <ProjectCard project={project} accentIndex={index} />
+        ))}
+        <p
+          data-empty
+          hidden
+          class="col-span-full border border-dashed border-line px-6 py-10 text-center text-sm text-ink-dim"
+        >
+          {emptyText}
+        </p>
+      </div>
+    ) : (
+      <p class="border border-dashed border-line px-6 py-10 text-center text-sm text-ink-dim">
+        {emptyText}
+      </p>
+    )
+  }
+</section>

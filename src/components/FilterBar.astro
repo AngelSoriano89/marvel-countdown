@@ -1,0 +1,75 @@
+---
+import type { ProjectType } from '../types/project';
+
+interface Props {
+  counts: Record<'all' | ProjectType, number>;
+}
+
+const { counts } = Astro.props;
+
+const filters = [
+  { key: 'all', label: 'Todos' },
+  { key: 'movie', label: 'Películas' },
+  { key: 'series', label: 'Series' },
+  { key: 'special', label: 'Especiales' },
+] as const;
+---
+
+<div class="sticky top-16 z-30 border-b border-line/70 bg-void">
+  <div class="mx-auto flex max-w-6xl items-center gap-2 overflow-x-auto px-4 py-3 sm:px-6">
+    <span class="mr-2 hidden text-[10px] uppercase tracking-[0.3em] text-ink-dim md:inline">
+      Filtrar
+    </span>
+    {
+      filters.map((filter) => (
+        <button
+          type="button"
+          data-filter={filter.key}
+          aria-pressed={filter.key === 'all' ? 'true' : 'false'}
+          class="inline-flex items-center gap-2 whitespace-nowrap border border-line px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-dim transition-colors hover:border-marvel/60 hover:text-ink aria-pressed:border-marvel aria-pressed:bg-marvel-bg aria-pressed:text-white"
+        >
+          {filter.label}
+          <span class="text-[10px] tabular-nums">{counts[filter.key]}</span>
+        </button>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-card]'));
+  const lists = Array.from(document.querySelectorAll<HTMLElement>('[data-project-list]'));
+
+  function applyFilter(filter: string): void {
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
+    }
+
+    for (const card of cards) {
+      card.hidden = filter !== 'all' && card.dataset.type !== filter;
+    }
+
+    for (const list of lists) {
+      const visible = Array.from(
+        list.querySelectorAll<HTMLElement>('[data-card]'),
+      ).filter((card) => !card.hidden);
+
+      const empty = list.querySelector<HTMLElement>('[data-empty]');
+      if (empty) empty.hidden = visible.length > 0;
+
+      // Mantiene sincronizado el contador de la sección ("N títulos")
+      // con las cards realmente visibles tras el filtro.
+      const counter = list
+        .closest('section')
+        ?.querySelector<HTMLElement>('[data-list-count]');
+      if (counter) {
+        counter.textContent = `${visible.length} ${visible.length === 1 ? 'título' : 'títulos'}`;
+      }
+    }
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => applyFilter(button.dataset.filter ?? 'all'));
+  }
+</script>

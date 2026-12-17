@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #08080a;
+  --color-surface: #101014;
+  --color-surface-2: #16161b;
+  --color-line: #26262d;
+  --color-ink: #f4f2ee;
+  --color-ink-dim: #a1a0a8;
+  --color-marvel: #ec1d24;
+  --color-marvel-deep: #8f0f14;
+  /* Rojo más profundo para fondos sólidos con texto blanco: #ec1d24 da 4.4:1,
+     insuficiente para texto pequeño (WCAG AA). #d3151c da ~5.4:1. */
+  --color-marvel-bg: #d3151c;
+
+  --font-display: "Anton", "Arial Narrow", "Impact", sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-void);
+    color: var(--color-ink);
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-body);
+  }
+
+  ::selection {
+    background-color: var(--color-marvel);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-marvel);
+    outline-offset: 2px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Countdown: anti-flash y estados de fase                             */
+/* ------------------------------------------------------------------ */
+
+/* El script cliente agrega .js a <html>; sin JS los valores SSR quedan visibles. */
+.js [data-countdown]:not([data-ready]) .countdown-units {
+  visibility: hidden;
+}
+
+[data-countdown] [data-phase-show] {
+  display: none;
+}
+
+[data-countdown][data-phase="today"] [data-phase-show="today"] {
+  display: inline-flex;
+}
+
+[data-countdown][data-phase="released"] [data-phase-show="released"] {
+  display: inline-flex;
+}
+
+[data-countdown][data-phase="released"] .countdown-units {
+  display: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Efectos cinematográficos (sin imágenes oficiales)                   */
+/* ------------------------------------------------------------------ */
+
+.noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+.scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgb(255 255 255 / 0.03) 0px,
+    rgb(255 255 255 / 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.text-glow {
+  text-shadow:
+    0 0 24px rgb(236 29 36 / 0.3),
+    0 0 64px rgb(236 29 36 / 0.12);
+}
+
+.hero-glow {
+  background:
+    radial-gradient(60% 50% at 50% 0%, rgb(236 29 36 / 0.16), transparent 70%),
+    radial-gradient(40% 35% at 80% 20%, rgb(143 15 20 / 0.12), transparent 70%);
+}

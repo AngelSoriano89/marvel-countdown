@@ -1,0 +1,70 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import NextRelease from '../components/NextRelease.astro';
+import FilterBar from '../components/FilterBar.astro';
+import ProjectList from '../components/ProjectList.astro';
+import Footer from '../components/Footer.astro';
+import rawProjects from '../data/projects.json';
+import { assertValidProjects } from '../lib/validate';
+import { splitProjects } from '../lib/countdown';
+import type { ProjectType } from '../types/project';
+
+// ÚNICO punto de entrada de la fuente de datos.
+const projects = assertValidProjects(rawProjects);
+const now = new Date();
+const { next, upcoming, released } = splitProjects(projects, now);
+
+// Los filtros operan sobre las listas (upcoming + released), no sobre el hero.
+// Los contadores deben reflejar exactamente las cards filtrables.
+const filterable = [...upcoming, ...released];
+
+const counts: Record<'all' | ProjectType, number> = {
+  all: filterable.length,
+  movie: filterable.filter((project) => project.type === 'movie').length,
+  series: filterable.filter((project) => project.type === 'series').length,
+  special: filterable.filter((project) => project.type === 'special').length,
+};
+---
+
+<Layout
+  title="Marvel Countdown — Próximos estrenos confirmados"
+  description="Cuenta regresiva a los próximos estrenos de Marvel oficialmente confirmados: películas, series y especiales."
+>
+  <Header totalProjects={projects.length} />
+
+  <main>
+    {
+      next ? (
+        <NextRelease project={next} />
+      ) : (
+        <section class="mx-auto max-w-6xl px-4 py-24 text-center sm:px-6">
+          <h1 class="font-display text-4xl uppercase">Sin estrenos confirmados</h1>
+          <p class="mt-4 text-sm text-ink-dim">
+            Agregá proyectos futuros a src/data/projects.json y volvé a compilar.
+          </p>
+        </section>
+      )
+    }
+
+    <div id="estrenos" class="scroll-mt-20">
+      <FilterBar counts={counts} />
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <ProjectList
+          kicker="01 — En el horizonte"
+          title="Próximos estrenos"
+          projects={upcoming}
+          emptyText="No hay otros estrenos próximos de este tipo."
+        />
+        <ProjectList
+          kicker="02 — Archivo"
+          title="Ya estrenados"
+          projects={released}
+          emptyText="No hay estrenos en el archivo de este tipo."
+        />
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

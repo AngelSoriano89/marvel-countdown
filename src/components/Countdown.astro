@@ -1,0 +1,94 @@
+---
+import {
+  calculateCountdown,
+  formatReleaseDate,
+  parseReleaseDateLocal,
+} from '../lib/countdown';
+
+interface Props {
+  releaseDate: string;
+  size?: 'lg' | 'sm';
+}
+
+const { releaseDate, size = 'lg' } = Astro.props;
+
+const target = parseReleaseDateLocal(releaseDate);
+const snapshot = calculateCountdown(target, new Date());
+const releaseLabel = formatReleaseDate(target);
+
+const pad = (value: number): string => String(value).padStart(2, '0');
+
+const units = [
+  { key: 'days', label: 'días', value: snapshot.parts.days },
+  { key: 'hours', label: 'horas', value: snapshot.parts.hours },
+  { key: 'minutes', label: 'min', value: snapshot.parts.minutes },
+  { key: 'seconds', label: 'seg', value: snapshot.parts.seconds },
+] as const;
+
+const numberClass =
+  size === 'lg'
+    ? 'font-display text-6xl leading-none tabular-nums sm:text-7xl md:text-8xl'
+    : 'font-display text-xl leading-none tabular-nums';
+const labelClass =
+  size === 'lg'
+    ? 'mt-2 block text-[10px] uppercase tracking-[0.35em] text-ink-dim'
+    : 'mt-1 block text-[9px] uppercase tracking-[0.25em] text-ink-dim';
+
+const initialSummary =
+  snapshot.phase === 'released'
+    ? 'Este proyecto ya se estrenó.'
+    : snapshot.phase === 'today'
+      ? '¡El estreno es hoy!'
+      : `Faltan ${snapshot.parts.days} días para el estreno.`;
+---
+
+<div
+  data-countdown
+  data-release-date={releaseDate}
+  data-phase={snapshot.phase}
+  class="relative"
+>
+  <div class="countdown-units flex items-end justify-start" aria-hidden="true">
+    {
+      units.map((unit, index) => (
+        <div
+          class:list={[
+            'flex flex-col items-center',
+            index === 0
+              ? size === 'lg'
+                ? 'pr-3 sm:pr-5'
+                : 'pr-2'
+              : size === 'lg'
+                ? 'border-l border-line/70 px-3 sm:px-5'
+                : 'border-l border-line/70 px-2',
+          ]}
+        >
+          <span data-unit={unit.key} class={numberClass}>
+            {pad(unit.value)}
+          </span>
+          <span class={labelClass}>{unit.label}</span>
+        </div>
+      ))
+    }
+  </div>
+
+  <span
+    data-phase-show="today"
+    class="items-center gap-2 text-sm font-semibold uppercase tracking-[0.25em] text-marvel"
+  >
+    ¡Estrena hoy!
+  </span>
+  <span
+    data-phase-show="released"
+    class="items-center gap-2 text-sm font-semibold uppercase tracking-[0.25em] text-ink-dim"
+  >
+    Estrenado
+  </span>
+
+  <p data-sr-summary class="sr-only" aria-live="polite">{initialSummary}</p>
+  <p class="sr-only">Fecha de estreno: {releaseLabel}</p>
+</div>
+
+<script>
+  import '../scripts/countdown-client';
+</script>

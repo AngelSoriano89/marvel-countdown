@@ -1,0 +1,26 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line/70 bg-void">
+  <div
+    class="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-end md:justify-between"
+  >
+    <div class="max-w-xl">
+      <p class="font-display text-lg uppercase tracking-[0.2em]">
+        Marvel <span class="text-marvel">Countdown</span>
+      </p>
+      <p class="mt-3 text-xs leading-relaxed text-ink-dim">
+        Proyecto fan sin fines de lucro. No está afiliado a Marvel Studios, The Walt
+        Disney Company ni Sony Pictures. Marvel y todos los nombres relacionados son
+        marcas de sus respectivos dueños. Las fechas son de ejemplo y pueden cambiar:
+        verificá siempre la cartelera oficial.
+      </p>
+    </div>
+
+    <div class="text-[10px] uppercase tracking-[0.25em] text-ink-dim">
+      <p>Fuente única de datos: <span class="text-ink">src/data/projects.json</span></p>
+      <p class="mt-1">© {year} · Fan project</p>
+    </div>
+  </div>
+</footer>
