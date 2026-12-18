@@ -24,12 +24,14 @@ const counts: Record<'all' | ProjectType, number> = {
   movie: filterable.filter((project) => project.type === 'movie').length,
   series: filterable.filter((project) => project.type === 'series').length,
   special: filterable.filter((project) => project.type === 'special').length,
+  game: filterable.filter((project) => project.type === 'game').length,
+  comic: filterable.filter((project) => project.type === 'comic').length,
 };
 ---
 
 <Layout
-  title="Marvel Countdown — Próximos estrenos confirmados"
-  description="Cuenta regresiva a los próximos estrenos de Marvel oficialmente confirmados: películas, series y especiales."
+  title="Marvel Countdown — Próximos lanzamientos confirmados"
+  description="Cuenta regresiva a los próximos lanzamientos de Marvel: películas, series, especiales, videojuegos y cómics."
 >
   <Header totalProjects={projects.length} />
 
@@ -52,9 +54,9 @@ const counts: Record<'all' | ProjectType, number> = {
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <ProjectList
           kicker="01 — En el horizonte"
-          title="Próximos estrenos"
+          title="Próximos lanzamientos"
           projects={upcoming}
-          emptyText="No hay otros estrenos próximos de este tipo."
+          emptyText="No hay otros lanzamientos próximos de este tipo."
         />
         <ProjectList
           kicker="02 — Archivo"

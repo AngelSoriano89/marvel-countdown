@@ -1,6 +1,6 @@
 import type { DatePrecision, Project, ProjectType } from '../types/project';
 
-const VALID_TYPES: readonly ProjectType[] = ['movie', 'series', 'special'];
+const VALID_TYPES: readonly ProjectType[] = ['movie', 'series', 'special', 'game', 'comic'];
 const VALID_PRECISIONS: readonly DatePrecision[] = ['day', 'month', 'year', 'tba'];
 
 const DAY_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;

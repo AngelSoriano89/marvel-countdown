@@ -53,6 +53,18 @@ describe('assertValidProjects', () => {
     ).toThrow(/duplicado/);
   });
 
+  it('acepta los tipos game y comic', () => {
+    const [game] = assertValidProjects([
+      { ...base, id: 'g', type: 'game', releaseDate: '2027' },
+    ]);
+    expect(game?.type).toBe('game');
+
+    const [comic] = assertValidProjects([
+      { ...base, id: 'c', type: 'comic', releaseDate: '2027-01' },
+    ]);
+    expect(comic?.type).toBe('comic');
+  });
+
   it('rechaza type desconocido', () => {
     expect(() =>
       assertValidProjects([{ ...base, type: 'documentary', releaseDate: '2026-12-18' }]),

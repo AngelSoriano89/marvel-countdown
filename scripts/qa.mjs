@@ -41,10 +41,11 @@ for (const vp of [
 
   const heroReady = await page.evaluate(() => {
     const node = document.querySelector('[data-countdown]');
+    const phase = node?.getAttribute('data-phase');
     return (
       !!node &&
       node.hasAttribute('data-ready') &&
-      node.getAttribute('data-phase') === 'upcoming'
+      (phase === 'upcoming' || phase === 'today')
     );
   });
   ok(`${vp.name}: hero countdown hidratado (data-ready)`, heroReady);
@@ -85,6 +86,7 @@ for (const tz of [
       domDays,
       domHours,
       offsetMin: now.getTimezoneOffset(),
+      phase: node.getAttribute('data-phase'),
     };
   });
 
@@ -103,12 +105,22 @@ for (const tz of [
     .locator('[data-countdown] [data-unit="seconds"]')
     .first()
     .textContent();
-  await page.waitForTimeout(1600);
-  const s2 = await page
-    .locator('[data-countdown] [data-unit="seconds"]')
-    .first()
-    .textContent();
-  ok(`TZ ${tz}: segundos tickean`, s1 !== s2, `${s1} -> ${s2}`);
+
+  if (check.phase === 'upcoming') {
+    await page.waitForTimeout(1600);
+    const s2 = await page
+      .locator('[data-countdown] [data-unit="seconds"]')
+      .first()
+      .textContent();
+    ok(`TZ ${tz}: segundos tickean`, s1 !== s2, `${s1} -> ${s2}`);
+  } else {
+    // En fase today/released el countdown clampa en cero y deja de tickear.
+    ok(
+      `TZ ${tz}: fase ${check.phase} → countdown en cero`,
+      s1 === '00',
+      `seg=${s1}`,
+    );
+  }
   await context.close();
 }
 
@@ -185,17 +197,27 @@ for (const tz of [
   const movies = await visibleCards();
   await checkCounts('filtro Películas');
 
+  await page.getByRole('button', { name: /Videojuegos/ }).click();
+  const games = await visibleCards();
+  await checkCounts('filtro Videojuegos');
+
+  await page.getByRole('button', { name: /Cómics/ }).click();
+  const comics = await visibleCards();
+  await checkCounts('filtro Cómics');
+
   await page.getByRole('button', { name: /Todos/ }).click();
   const back = await visibleCards();
   await checkCounts('filtro Todos (restaurado)');
 
-  ok('filtro Series = 3 cards', series === 3, `got ${series}`);
+  ok('filtro Series = 7 cards', series === 7, `got ${series}`);
   ok('filtro Series aria-pressed=true', pressedSeries === 'true');
   ok('filtro Especiales = 1 card', specials === 1, `got ${specials}`);
-  ok('filtro Películas = 6 cards', movies === 6, `got ${movies}`);
+  ok('filtro Películas = 10 cards', movies === 10, `got ${movies}`);
+  ok('filtro Videojuegos = 3 cards', games === 3, `got ${games}`);
+  ok('filtro Cómics = 3 cards', comics === 3, `got ${comics}`);
   ok(
-    'filtro Todos restaura 10 cards',
-    back === total && total === 10,
+    'filtro Todos restaura 24 cards',
+    back === total && total === 24,
     `total=${total} back=${back}`,
   );
   await context.close();
@@ -208,15 +230,17 @@ for (const tz of [
   await page.goto(BASE, { waitUntil: 'networkidle' });
 
   const hasTba = await page.getByText('Fecha por confirmar').count();
-  const hasMonthStatus = await page.getByText('Faltan ~5 meses').count();
+  const hasMonthStatus = await page.getByText('Faltan ~3 meses').count();
   const hasYearStatus = await page.getByText('Falta ~1 mes').count();
-  const monthLabel = await page.getByText('Mayo de 2027').count();
+  const hasFarYearStatus = await page.getByText('Falta ~1 año').count();
+  const monthLabel = await page.getByText('Marzo de 2027').count();
   const yearLabel = await page.getByText('2027', { exact: true }).count();
 
   ok('TBA renderizado ("Fecha por confirmar")', hasTba >= 1, `matches=${hasTba}`);
-  ok('month status ("Faltan ~5 meses")', hasMonthStatus >= 1);
+  ok('month status ("Faltan ~3 meses")', hasMonthStatus >= 1);
   ok('year status ("Falta ~1 mes")', hasYearStatus >= 1);
-  ok('month label ("Mayo de 2027")', monthLabel >= 1);
+  ok('year status ("Falta ~1 año")', hasFarYearStatus >= 1);
+  ok('month label ("Marzo de 2027")', monthLabel >= 1);
   ok('year label ("2027")', yearLabel >= 1, `matches=${yearLabel}`);
   await context.close();
 }

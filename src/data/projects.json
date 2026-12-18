@@ -8,28 +8,62 @@
     "description": "Los héroes sobrevivientes del MCU se enfrentan a una fuerza capaz de reescribir todo el multiverso."
   },
   {
-    "id": "vision-quest",
-    "title": "Vision Quest",
+    "id": "your-friendly-neighborhood-spider-man-s2",
+    "title": "Your Friendly Neighborhood Spider-Man — Temporada 2",
     "type": "series",
-    "releaseDate": "2027-01-22",
-    "phase": "Multiverse Saga",
-    "description": "Visión emprende la búsqueda de su identidad y su memoria después de los eventos de WandaVision."
+    "releaseDate": "2027-01-13",
+    "phase": "Disney+",
+    "description": "Segunda temporada de la serie animada de Spider-Man en el MCU. Fecha reportada: 13 de enero de 2027."
   },
   {
-    "id": "x-men",
-    "title": "X-Men",
+    "id": "star-wars-marvel-hope-assembles",
+    "title": "Star Wars | Marvel: Hope Assembles",
+    "type": "comic",
+    "releaseDate": "2027-01",
+    "phase": "Marvel Comics",
+    "description": "Primer crossover oficial Star Wars–Marvel (6 números), de Kevin Smith y David Márquez, por el 50.º aniversario de Star Wars."
+  },
+  {
+    "id": "incursions",
+    "title": "Incursions",
+    "type": "comic",
+    "releaseDate": "2027-01",
+    "phase": "Marvel Comics",
+    "description": "Saga preludio que cruza cabeceras principales, incluyendo Avengers: Incursions y X-Men '92: Incursions."
+  },
+  {
+    "id": "comics-destacados-2027",
+    "title": "Lanzamientos destacados — inicios de 2027",
+    "type": "comic",
+    "releaseDate": "2027-01",
+    "phase": "Marvel Comics",
+    "description": "Magneto: End of Days (regreso de Brian Michael Bendis), Hulk War: Infernal Rage, Spider-Punk #1, Spider-Man: Noir #1 y Crisis of Faith."
+  },
+  {
+    "id": "daredevil-born-again-s3",
+    "title": "Daredevil: Born Again — Temporada 3",
+    "type": "series",
+    "releaseDate": "2027-03",
+    "phase": "Disney+",
+    "description": "Tercera temporada prevista para alrededor de marzo de 2027 en Disney+."
+  },
+  {
+    "id": "spider-man-beyond-the-spider-verse",
+    "title": "Spider-Man: Beyond the Spider-Verse",
     "type": "movie",
-    "releaseDate": "2027-05",
-    "phase": "Fase 6 · Multiverse Saga",
-    "description": "Los mutantes llegan al MCU. Ventana de estreno confirmada; día exacto por confirmar."
+    "releaseDate": "2027-06-18",
+    "poster": "/posters/spiderman.jpg",
+    "phase": "Sony Pictures Animation",
+    "description": "Cierre de la trilogía animada del Spider-Verse de Sony Pictures Animation y Marvel."
   },
   {
     "id": "avengers-secret-wars",
     "title": "Avengers: Secret Wars",
     "type": "movie",
     "releaseDate": "2027-12-17",
+    "poster": "/posters/secretwars.jpg",
     "phase": "Fase 6 · Multiverse Saga",
-    "description": "El cierre épico de la saga del multiverso: la batalla definitiva por el futuro de la realidad."
+    "description": "Cierre de la Fase 6 y de la Saga del Multiverso: la batalla definitiva por el futuro de la realidad."
   },
   {
     "id": "armor-wars",
@@ -37,15 +71,95 @@
     "type": "movie",
     "releaseDate": "2027",
     "phase": "Multiverse Saga",
-    "description": "Rhodey y la tecnología de Stark en el centro de la trama. Año confirmado; fecha exacta pendiente."
+    "description": "Reconfigurada como largometraje. Horizonte 2027 o posterior en listados de prensa, con ritmo de desarrollo incierto."
+  },
+  {
+    "id": "marvels-iron-man",
+    "title": "Marvel's Iron Man",
+    "type": "game",
+    "releaseDate": "2027",
+    "poster": "/posters/ironman.jpg",
+    "phase": "Motive Studio · EA",
+    "description": "Acción en tercera persona con historia original, vuelo libre y armaduras personalizables. Gameplay extendido: 20 de enero de 2027."
+  },
+  {
+    "id": "marvel-1943-rise-of-hydra",
+    "title": "Marvel 1943: Rise of Hydra",
+    "type": "game",
+    "releaseDate": "2027",
+    "poster": "/posters/1943.jpg",
+    "phase": "Skydance New Media",
+    "description": "Narrativa de Amy Hennig en el París de la Segunda Guerra Mundial: Capitán América, Black Panther (Azzuri), Gabriel Jones y Nanali."
+  },
+  {
+    "id": "the-x-men",
+    "title": "The X-Men",
+    "type": "movie",
+    "releaseDate": "2028-05-05",
+    "phase": "Fase 6 · Multiverse Saga",
+    "description": "Los mutantes llegan al MCU. Fecha reportada en el calendario de estrenos de Marvel Studios."
+  },
+  {
+    "id": "black-panther-3",
+    "title": "Black Panther 3",
+    "type": "movie",
+    "releaseDate": "2028-12-15",
+    "description": "Dirigida por Ryan Coogler: el regreso de Wakanda a la pantalla grande."
+  },
+  {
+    "id": "ghost-rider",
+    "title": "Ghost Rider",
+    "type": "movie",
+    "releaseDate": "2028",
+    "description": "Marvel Studios con reportes de ventana en 2028 para el regreso del Motorista Fantasma."
+  },
+  {
+    "id": "marvels-blade",
+    "title": "Marvel's Blade",
+    "type": "game",
+    "releaseDate": "2028",
+    "phase": "Arkane Lyon",
+    "description": "Aventura en tercera persona para un jugador ambientada en un París en cuarentena invadido por vampiros."
+  },
+  {
+    "id": "x-men-97-s3",
+    "title": "X-Men '97 — Temporada 3",
+    "type": "series",
+    "datePrecision": "tba",
+    "phase": "Disney+",
+    "description": "Renovada para una tercera temporada. Sin fecha de estreno confirmada."
+  },
+  {
+    "id": "marvel-zombies-s2",
+    "title": "Marvel Zombies — Temporada 2",
+    "type": "series",
+    "datePrecision": "tba",
+    "phase": "Disney+",
+    "description": "Segunda temporada mencionada en reportes televisivos. Sin fecha oficial fijada."
+  },
+  {
+    "id": "shang-chi-2",
+    "title": "Shang-Chi 2",
+    "type": "movie",
+    "datePrecision": "tba",
+    "description": "En desarrollo, con reportes de producción en marcha. Sin calendario cerrado."
   },
   {
     "id": "blade",
     "title": "Blade",
     "type": "movie",
     "datePrecision": "tba",
+    "poster": "/posters/blade.jpg",
     "phase": "Multiverse Saga",
-    "description": "El cazavampiros vuelve al MCU. Fecha por confirmar."
+    "description": "El largometraje del cazavampiros en el MCU. Fecha por confirmar."
+  },
+  {
+    "id": "vision-quest",
+    "title": "VisionQuest",
+    "type": "series",
+    "releaseDate": "2026-10-14",
+    "phase": "Multiverse Saga",
+    "description": "Visión emprende la búsqueda de su identidad y su memoria tras WandaVision. Estreno: 14 de octubre de 2026 en Disney+."
   },
   {
     "id": "the-punisher-one-last-kill",

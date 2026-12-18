@@ -2,7 +2,7 @@
 
 > Cuenta regresiva de proyectos de Marvel **oficialmente confirmados**.
 > Fuente de datos única e innegociable: `src/data/projects.json`.
-> Estado: **v1 implementada** (2026-12-15). Nota de alcance: se agregaron filtros por tipo (pedido del usuario) — ver §5 y §10.
+> Estado: **v1 implementada** (2026-12-15). Nota de alcance: se agregaron filtros por tipo (pedido del usuario) — ver §5 y §10. **Ampliación (2026-12-17)**: nuevos tipos `game` (videojuegos) y `comic` (cómics/eventos editoriales); 25 proyectos en total.
 
 ---
 
@@ -53,7 +53,7 @@
 |---|---|---|---|
 | `id` | string | sí | slug kebab-case, **único** en todo el archivo |
 | `title` | string | sí | título oficial (inglés), no vacío |
-| `type` | `"movie" \| "series" \| "special"` | sí | enum cerrado |
+| `type` | `"movie" \| "series" \| "special" \| "game" \| "comic"` | sí | enum cerrado |
 | `releaseDate` | string \| null | sí (salvo tba) | `YYYY-MM-DD`, `YYYY-MM` o `YYYY` según precisión (ver §3.2); null/ausente solo con `datePrecision: "tba"` |
 | `datePrecision` | `"day" \| "month" \| "year" \| "tba"` | no | si falta, se infiere del formato de `releaseDate`; `tba` = sin fecha |
 | `phase` | string | no | ej. `"Fase 6"`, `"Multiverse Saga"` |
@@ -138,7 +138,7 @@ Nota: el build puede quedar stale si un proyecto se estrena con la página abier
 | `components/TypeBadge.astro` | Badge `Película` / `Serie` / `Especial` con color por tipo | `type: ProjectType` | no |
 | `components/ProjectCard.astro` | Card: título, badge, fecha formateada, `Countdown` compacto | `project: ProjectView` | vía `Countdown` |
 | `components/ProjectList.astro` | Sección con encabezado y grilla responsive; soporta empty state | `title`, `projects: ProjectView[]`, `emptyText` | no |
-| `components/FilterBar.astro` | Barra sticky de filtros por tipo (Todos/Películas/Series/Especiales) con contadores; filtra las cards de ambas listas y muestra empty state por sección | `counts: Record<'all' \| ProjectType, number>` | sí (vanilla, `aria-pressed`) |
+| `components/FilterBar.astro` | Barra sticky de filtros por tipo (Todos/Películas/Series/Especiales/Videojuegos/Cómics) con contadores; filtra las cards de ambas listas y muestra empty state por sección | `counts: Record<'all' \| ProjectType, number>` | sí (vanilla, `aria-pressed`) |
 | `components/Footer.astro` | Pie con disclaimer "proyecto fan, no afiliado a Marvel" y fuente de datos | — | no |
 | `pages/index.astro` | ÚNICO que importa `projects.json`: valida → ordena → parte (próximo / próximos / estrenados) → compone | — | no |
 
@@ -204,7 +204,8 @@ marvel-countdown/
 ├── package.json                # scripts: dev, build, preview, check, test
 ├── tsconfig.json               # strict + astro check
 ├── public/
-│   └── favicon.svg
+│   ├── favicon.svg
+│   └── posters/                # pósters opcionales: /posters/<id>.webp (3:4)
 ├── src/
 │   ├── data/
 │   │   └── projects.json       # ÚNICA fuente de datos
@@ -286,6 +287,12 @@ Diseño visual: tema oscuro Marvel (negro/zinc + rojo `#EC1D24` como acento), un
 > - Contraste AA: token `--color-marvel-bg: #d3151c` (~5.4:1 con blanco) para fondos sólidos rojos (`#ec1d24` daba 4.4:1); eliminado `opacity-70` del contador de filtros y `opacity-80` de cards estrenadas (diluían el texto).
 > - Fuentes self-hosted vía `@fontsource/anton` + `@fontsource/inter` (latin subsets) — se eliminó Google Fonts (CSS render-blocking).
 > - Costo de renderizado: blur apilado de 2 barras sticky → 1 (FilterBar sólida), watermark del hero oculto en mobile, text-shadow del h1 reducido, noise `feTurbulence` eliminado de las cards. TBT: 2.29 s → 90 ms.
+>
+> **Deploy (2026-12-17)**: Publicado en Vercel → **https://marvel-countdown-pearl.vercel.app** (repo GitHub `AngelSoriano89/marvel-countdown`, auto-deploy en push a `main`, zero-config: Astro + pnpm + `dist/`). QA contra producción: 38/38 PASS. Lighthouse prod (mobile): **100/100/100/100** — LCP 1.0 s, TBT 50 ms, CLS 0, `bf-cache` OK. `.gitattributes` (`* text=auto eol=lf`) agregado para line endings determinísticos. Fix de contadores de filtros: los badges de la FilterBar y el "N títulos" de cada sección ahora reflejan exactamente las cards visibles (antes contaban el hero y no se actualizaban al filtrar).
+>
+> **Ampliación de datos (2026-12-17)**: catálogo expandido a 25 proyectos con dos tipos nuevos: `game` (Marvel's Iron Man, Marvel 1943: Rise of Hydra, Marvel's Blade) y `comic` (Hope Assembles, Incursions, lanzamientos destacados 2027). Actualizaciones: The X-Men → 2028-05-05, Armor Wars renotada, nuevas series (Your Friendly Neighborhood Spider-Man T2, Daredevil: Born Again T3, X-Men '97 T3, Marvel Zombies T2), películas (Spider-Verse 3, Ghost Rider, Black Panther 3) y Shang-Chi 2 (tba). Copy de UI actualizado a "lanzamientos" (no solo estrenos).
+>
+> **Corrección (2026-12-17)**: VisionQuest ya está estrenada — **14 de octubre de 2026 en Disney+** (fuente: Marvel.com / Disney+; final de temporada 11 de noviembre). Movida del horizonte futuro al archivo de estrenados; título oficial "VisionQuest".
 
 ---
 

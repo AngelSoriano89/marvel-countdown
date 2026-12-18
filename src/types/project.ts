@@ -1,4 +1,4 @@
-export type ProjectType = 'movie' | 'series' | 'special';
+export type ProjectType = 'movie' | 'series' | 'special' | 'game' | 'comic';
 
 /** Precisión disponible para la fecha de estreno. */
 export type DatePrecision = 'day' | 'month' | 'year' | 'tba';
